@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tareas</title>
+  <style>
+    body {font-family: Arial, sans-serif; background:#f0f2f5; margin:0; display:flex; justify-content:center; align-items:flex-start; min-height:100vh;}
+    .container {background:#fff; padding:20px; margin-top:40px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,.1); width:100%; max-width:400px;}
+    h1 {text-align:center;}
+    #newTask {width:calc(100% - 80px); padding:8px;}
+    #addBtn {padding:8px 12px;}
+    ul {list-style:none; padding:0;}
+    li {display:flex; justify-content:space-between; align-items:center; padding:8px; border-bottom:1px solid #eee;}
+    li.completed span {text-decoration:line-through; color:#888;}
+    .actions button {margin-left:5px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Lista de Tareas</h1>
+    <div>
+      <input id="newTask" type="text" placeholder="Nueva tarea...">
+      <button id="addBtn">Añadir</button>
+    <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+      <span id="counter"></span>
+      <button id="clearDoneBtn">Borrar completadas</button>
+    </div>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+  <script>
+    const taskInput=document.getElementById("newTask");
+    const addBtn=document.getElementById("addBtn");
+    const taskList=document.getElementById("taskList");
+    let tasks=JSON.parse(localStorage.getItem("tasks"))||[];
+    function render(){
+      updateCounter();
+      taskList.innerHTML="";
+      tasks.forEach((t,i)=>{
+        const li=document.createElement("li");
+        li.className=t.done?"completed":"";
+        const span=document.createElement("span");
+        span.textContent=t.text;
+        const actions=document.createElement("div");
+        actions.className="actions";
+        const doneBtn=document.createElement("button");
+        doneBtn.textContent=t.done?"Desmarcar":"Completar";
+        doneBtn.onclick=()=>{tasks[i].done=!tasks[i].done;save();render();};
+updateCounter();
+        const delBtn=document.createElement("button");
+        delBtn.textContent="Eliminar";
+        delBtn.onclick=()=>{tasks.splice(i,1);save();render();};
+        actions.appendChild(doneBtn);
+        actions.appendChild(delBtn);
+        li.appendChild(span);
+        li.appendChild(actions);
+        taskList.appendChild(li);
+      });
+    }
+    function save(){localStorage.setItem("tasks",JSON.stringify(tasks));}
+    addBtn.onclick=()=>{
+      const text=taskInput.value.trim();
+      if(text){tasks.push({text,done:false});taskInput.value="";save();render();}
+    };
+    taskInput.addEventListener("keyup",e=>{if(e.key==="Enter")addBtn.click();});
+    function updateCounter(){
+      const pending = tasks.filter(t=>!t.done).length;
+      document.getElementById("counter").textContent = `${pending} tarea(s) pendiente(s)`;
+    }
+    document.getElementById("clearDoneBtn").onclick=()=>{
+      tasks = tasks.filter(t=>!t.done);
+      save();
+      render();
+      updateCounter();
+    };
+    render();
+  </script>
+</body>
+</html>

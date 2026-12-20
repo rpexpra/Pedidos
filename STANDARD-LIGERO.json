@@ -1,0 +1,15 @@
+{
+  "name": "STANDARD-LIGERO",
+  "settings": {
+    "light": true,
+    "theme": "standard"
+  },
+  "capabilities": {
+    "enablePowerShell": true,
+    "allowRead": true,
+    "allowWrite": true,
+    "allowEdit": true,
+    "allowSearch": true,
+    "targetOS": "Windows 10"
+  }
+}

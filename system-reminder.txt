@@ -1,0 +1,2 @@
+Time sampled while preparing turn 1, step 1: 2026-12-17T12:35:17-06:00[America/Mexico_City]
+Browser time zone for this request: America/Mexico_City. Interpret otherwise-unqualified dates and times in this zone.
