@@ -20,11 +20,12 @@
   <div class="container">
     <h1>Lista de Tareas</h1>
     <div>
-      <input id="newTask" type="text" placeholder="Nueva tarea...">
+      <label for="newTask" class="sr-only">Nueva tarea</label>
+    <input id="newTask" type="text" placeholder="Nueva tarea...">
       <button id="addBtn">Añadir</button>
     <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
       <span id="counter"></span>
-      <button id="clearDoneBtn">Borrar completadas</button>
+      <button id="clearDoneBtn" aria-label="Borrar tareas completadas">Borrar completadas</button>
     </div>
     </div>
     <ul id="taskList"></ul>
@@ -33,7 +34,13 @@
     const taskInput=document.getElementById("newTask");
     const addBtn=document.getElementById("addBtn");
     const taskList=document.getElementById("taskList");
-    let tasks=JSON.parse(localStorage.getItem("tasks"))||[];
+    let tasks = [];
+try {
+  const stored = localStorage.getItem("tasks");
+  if (stored) tasks = JSON.parse(stored);
+} catch (e) {
+  console.error("Error parsing tasks from localStorage", e);
+}
     function render(){
       updateCounter();
       taskList.innerHTML="";
@@ -45,11 +52,11 @@
         const actions=document.createElement("div");
         actions.className="actions";
         const doneBtn=document.createElement("button");
-        doneBtn.textContent=t.done?"Desmarcar":"Completar";
+        doneBtn.textContent=t.done?"Desmarcar":"Completar";        doneBtn.setAttribute("aria-label", t.done?"Desmarcar tarea":"Marcar tarea como completada");
         doneBtn.onclick=()=>{tasks[i].done=!tasks[i].done;save();render();};
 updateCounter();
         const delBtn=document.createElement("button");
-        delBtn.textContent="Eliminar";
+        delBtn.textContent="Eliminar";        delBtn.setAttribute("aria-label", "Eliminar tarea");
         delBtn.onclick=()=>{tasks.splice(i,1);save();render();};
         actions.appendChild(doneBtn);
         actions.appendChild(delBtn);
