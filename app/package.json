@@ -1,0 +1,25 @@
+{
+  "name": "inventario-ventas",
+  "version": "1.0.0",
+  "description": "Aplicación web Inventario & Ventas sobre Oracle 19c (API REST con Express 5 y oracledb en modo thin)",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node scripts/db-init.mjs",
+    "db:reset": "node scripts/db-init.mjs --reset",
+    "test": "node --test tests/unit.test.mjs tests/api.test.mjs",
+    "test:unit": "node --test tests/unit.test.mjs",
+    "test:api": "node --test tests/api.test.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.0",
+    "express": "^5.3.0",
+    "oracledb": "^26.1.0"
+  }
+}
